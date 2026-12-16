@@ -35,7 +35,7 @@ app.config.update(
     PERMANENT_SESSION_LIFETIME=timedelta(days=1),
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
-    SESSION_COOKIE_SECURE=False,  # Set True behind HTTPS in production.
+    SESSION_COOKIE_SECURE=True,  # Set True behind HTTPS in production.
     SESSION_FILE_DIR=os.path.join(BASE_DIR, "flask_session"),
     MAX_CONTENT_LENGTH=5 * 1024 * 1024,
 )
@@ -549,4 +549,4 @@ def paymentverify():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    app.run()
